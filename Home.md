@@ -20,6 +20,7 @@
 * Can optionally change the hub's location mode when the Elk M1 Arm Mode is changed (disarmed, away, night, stay, vacation) and the exit delay expires.
 * HSM Integration optionally can be used to change the HSM Arm Mode when the Elk M1 Arm Mode is changed and/or change the Elk M1 Arm Mode when the HSM Arm Mode changes.
 * Speech and notification integration optionally can be used to send arming, armed, entry delay, disarmed and alarm notifications to speech and/or notification devices.
+* Integration with physical devices allows you to create virtual devices on the Elk M1 such as Thermostat or Lighting devices and integrate them with physical devices on HE.  This gives control of physical devices attached to HE directly from the panel and allows the panel to see the device status.
 * Supports zones with normally open, normally closed and EOL termination automatically.
 * Speak word/phrase commands are available using the Elk word or phrase number.  The optional Text to Speech driver utilizes these commands for words in the Elk M1's vocabulary.
 * Show Text On Keypads command will display a message on all area keypads.
@@ -34,7 +35,7 @@
 * The "Enable descriptionText logging" setting on the individual devices control whether or not device status changes write info entries to the HE log.
 * Warning logs are written when alarm reporting, Elk RP connections occur and certain events are written to the Elk M1 log.
 * Attempts to reconnect to the Elk M1 if disconnected and will refresh all device statuses upon success.
-* Will refresh status if Elk RP programming occurs.
+* Will refresh status if Elk RP or keypad programming occurs.
 * Offers zone, output and task reporting to custom drivers so child devices can register to be updated via the report command when another device status has changed.
   I am using this for a custom door control driver (available) assigned to an output that needs to be aware of the state of the contact attached to the door.  Yes, I can click the tile on the dashboard and it will open or close my garage door and the zone status is reflected.
 
@@ -51,7 +52,7 @@
 * Last User event is raised with the user number who last triggered an armed or disarmed event at the keypad.
 * Invalid User event is raised when an invalid user code is entered on a keypad.  This could be used to trigger rules based on a specific invalid user code being entered.
 * Implements the ContactSensor capability that shows "open" when the area is in an alarm state for HSM monitoring or viewing on the dashboard.
-* Implements the Switch capability which can be changed to "on" to optionally arm the area to the mode of your choice and "off" to optionally disarm from the dashboard, rule, Google/Amazon Alexa or can be read for HSM monitoring.
+* Implements the Switch capability which can be changed to "on" to optionally arm the area to the mode of your choice and "off" to optionally disarm from the dashboard, rule, Google/Amazon Alexa.  Switch can be read for HSM monitoring or triggering of rules.  It will be set "off" when the panel is disarmed and "on" when the panel is armed or optionally arming.
 * TemperatureMeasurement capability exists for keypads that have an on board temperature sensor.
 * Pushed event gets raised when certain keypad keys are pressed such as F-keys, * (clear), stay, exit or chime.
 * DescriptionText logging can be set to control what events also write info log entries.  The options are none, all (area, keypad), area and keypad.
