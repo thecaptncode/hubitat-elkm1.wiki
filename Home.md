@@ -5,7 +5,7 @@
 ### Current Features:
 * Runs locally and fully "on box" for minimal latency and requires no additional hardware.
 * Works with an Elk M1 connected to the local network using an Elk M1XEP Ethernet Expander or C1M1 Dual Path Communicator.
-* Imports Zones, Tasks, Outputs, Thermostats, Lighting (switches and dimmers), Keypads and Text To Speech as devices.
+* Imports Zones, Outputs, Tasks, Lighting (switches and dimmers), Thermostats, Keypads, Custom, Counter values and Text To Speech as devices.
 * Keypad devices will import using Elk M1 Driver Keypad driver if it is installed or the Virtual Temperature Sensor driver if it is not.
 * The names of the devices are pulled from the Elk M1's device descriptions during import.
 * Drivers are available for Temperature probes, Motion, Tamper, Smoke, Carbon Monoxide and Water Detectors attached to a zone and many built in or user created virtual drivers can be used with the following capabilities:
@@ -13,8 +13,8 @@
     Beacon, PresenceSensor, RelaySwitch, ShockSensor, SleepSensor, SoundSensor, Switch, TemperatureMeasurement,
     TouchSensor and Valve
 * The drivers on zone child devices can be changed to one of the above and it will automatically adapt to it.
-* Updates to all device statuses in the Elk M1 are typically reflected in Hubitat Elevation within a second.
-* Updates to Tasks, Outputs, Thermostats and Lighting device statuses in Hubitat Elevation are typically reflected in the Elk M1 within a second.
+* Updates to all device statuses in the Elk M1 except Custom and Counter values are typically reflected in Hubitat Elevation within a second.
+* Updates to Tasks, Outputs, Thermostats, Lighting Custom and Counter device statuses in Hubitat Elevation are typically reflected in the Elk M1 within a second.
 * All features of the below Keypad Device are available to the main Elk M1 device by setting a keypad number under Preferences.  This makes the import of additional keypad devices totally optional.  The lastUser event is raised on the main device regardless of the originating keypad.
 * Lock integration can be set to lock or unlock locks when the Elk M1 is armed or disarmed.
 * Can optionally change the hub's location mode when the Elk M1 Arm Mode is changed (disarmed, away, night, stay, vacation) and the exit delay expires.
@@ -25,10 +25,10 @@
 * Speak word/phrase commands are available using the Elk word or phrase number.  The optional Text to Speech driver utilizes these commands for words in the Elk M1's vocabulary.
 * Show Text On Keypads command will display a message on all area keypads.
 * Zone bypass command allows you to bypass a zone before arming.
-* Zone trigger command creates a virtual momentary open condition on EOL hardwired zones configured in the Elk M1 with most zone types.
+* Zone trigger command creates a virtual momentary open condition on EOL hardwired zones configured in the Elk M1 with most zone types.  Unfortunately, the panel does not seem to send these conditions to the Hubitat Elevation.
 * Request Zone Voltage command raises the zone's current (get it) voltage as an event on the zone device.
 * Zone Status (trouble/bypassed) events are raised on the zone device.
-* Warning log are written on zone devices when a zone is in alarm.
+* Warning logs are written on zone devices when a zone is in alarm.
 * Alarm and (system) trouble events are raised when they occur in the panel.
 * SendEmail events are raised when an email is sent by the panel.
 * Settings control what arming or disarming occurs when the switch assigned to this device is turned on or off.
