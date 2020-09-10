@@ -53,7 +53,7 @@
 * Invalid User event is raised when an invalid user code is entered on a keypad.  This could be used to trigger rules based on a specific invalid user code being entered.
 * Last User event is raised with the user number who last triggered an armed or disarmed event at the keypad.
 * Implements the ContactSensor capability that shows "open" when the area is in an alarm state for HSM monitoring or viewing on the dashboard.
-* Implements the Lock capability which can be changed to "locked" to optionally arm the area to the mode of your choice and "unlocked" to optionally disarm from the dashboard, rule, Google/Amazon Alexa.  Switch can be read for HSM monitoring or triggering of rules.  It will be set "unlocked" when the panel is disarmed, "unlocked with timeout" during an exit delay and "locked" when the area is armed.
+* Implements the Lock capability which can be changed to "locked" to optionally arm the area to the mode of your choice and "unlocked" to optionally disarm from the dashboard, rule, Google/Amazon Alexa.  Lock can be read for HSM monitoring or triggering of rules.  It will be set "unlocked" when the panel is disarmed, "unlocked with timeout" during an exit delay and "locked" when the area is armed.
 * TemperatureMeasurement capability exists for keypads that have an on board temperature sensor.
 * Pushed event gets raised when certain keypad keys are pressed such as F-keys, * (clear), stay, exit or chime.
 * DescriptionText logging can be set to control what events also write info log entries.  The options are none, all (area, keypad), area and keypad.
