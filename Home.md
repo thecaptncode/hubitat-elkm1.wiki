@@ -15,7 +15,7 @@
 * The drivers on zone child devices can be changed to one of the above and it will automatically adapt to it.
 * Updates to all device statuses in the Elk M1 except Custom and Counter values are typically reflected in Hubitat Elevation within a second.
 * Updates to Tasks, Outputs, Thermostats, Lighting Custom and Counter device statuses in Hubitat Elevation are typically reflected in the Elk M1 within a second.
-* All features of the below Keypad Device are available to the main Elk M1 device by setting a keypad number under Preferences.  This makes the import of additional keypad devices totally optional.  The lastUser event is raised on the main device regardless of the originating keypad.
+* All features of the below Keypad Device except TemperatureMeasurement are available to the main Elk M1 device by setting a keypad number under Preferences.  This makes the import of additional keypad devices totally optional.  The invalidUser and lastUser events are raised on the main device regardless of the originating keypad.
 * Lock integration can be set to lock or unlock locks when the Elk M1 is armed or disarmed.
 * Can optionally change the hub's location mode when the Elk M1 Arm Mode is changed (disarmed, away, night, stay, vacation) and the exit delay expires.
 * HSM Integration optionally can be used to change the HSM Arm Mode when the Elk M1 Arm Mode is changed and/or change the Elk M1 Arm Mode when the HSM Arm Mode changes.
@@ -23,8 +23,6 @@
 * Integration with physical devices allows you to create virtual devices on the Elk M1 such as Thermostat or Lighting devices and integrate them with physical devices on HE.  This gives control of physical devices attached to HE directly from the panel and allows the panel to see the device status.
 * Supports zones with normally open, normally closed and EOL termination automatically.
 * Speak word/phrase commands are available using the Elk word or phrase number.  The optional Text to Speech driver utilizes these commands for words in the Elk M1's vocabulary.
-* Show Text On Keypads command will display a message on all area keypads.
-* Zone bypass command allows you to bypass a zone before arming.
 * Zone trigger command creates a virtual momentary open condition on EOL hardwired zones configured in the Elk M1 with most zone types.  Unfortunately, the panel does not seem to send these conditions to the Hubitat Elevation.
 * Request Zone Voltage command raises the zone's current (get it) voltage as an event on the zone device.
 * Zone Status (trouble/bypassed) events are raised on the zone device.
@@ -41,18 +39,23 @@
 
 ### Keypad Device Features:
 * Device area is derived from the area the keypad is assigned to within the Elk M1.
-* Arm Stay, Arm Away, Arm Night, Arm Vacation and Disarm commands are supported if a User Code is assigned.  A bogus User Code can be supplied if those features are not desired from within Hubitat Elevation.
+* Arm Home, Arm Away, Arm Night, Arm Vacation and Disarm commands are supported if a User Code is assigned.  A bogus User Code can be supplied if those features are not desired from within Hubitat Elevation.
 * Push command implemented using PushableButton capability to simulate Function 1 - 6 key press.
 * Function key LED status and function key descriptions are displayed.
 * Chime command changes the chime mode of the keypad.
-* Area Arm States such as "Not Ready to Arm", "Ready to Arm", "Ready to Arm, "Armed with Exit Timer working", "Armed Fully", "Forced Armed" and "Armed with a Bypass" are raised as events.
-* Area Arm Status such as "Arming Away", "Arming Stay", "Arming Night", "Arming Vacation" are raised as events when the area is armed but an exit delay is in effect.
-* Area Arm Status such as "Armed Away", "Armed Stay", "Armed Night", "Armed Vacation" and "Disarmed" are raised as events when the area is successfully armed/disarmed.
+* Area Alarm clear and detected events are raised to signify if the area is in alarm.
 * Area Alarm States such as "No Active Alarm", "Entrance Delay is Active", "Burglar Alarm" and "Fire Alarm" are raised as events when the area is in alarm.
-* Last User event is raised with the user number who last triggered an armed or disarmed event at the keypad.
+* Area Arm States such as "Not Ready to Arm", "Ready to Arm", "Ready to Arm, "Armed with Exit Timer working", "Armed Fully", "Forced Armed" and "Armed with a Bypass" are raised as events.
+* Area Arm Status such as "Arming Away", "Arming Home", "Arming Night", "Arming Vacation" are raised as events when the area is armed but an exit delay is in effect.
+* Area Arm Status such as "Armed Away", "Armed Home", "Armed Night", "Armed Vacation" and "Disarmed" are raised as events when the area is successfully armed/disarmed.
+* Area arming in events shows the duration if an exit delay is in effect.
+* Beep event shows if keypads in the area are beeping.
 * Invalid User event is raised when an invalid user code is entered on a keypad.  This could be used to trigger rules based on a specific invalid user code being entered.
+* Last User event is raised with the user number who last triggered an armed or disarmed event at the keypad.
 * Implements the ContactSensor capability that shows "open" when the area is in an alarm state for HSM monitoring or viewing on the dashboard.
-* Implements the Switch capability which can be changed to "on" to optionally arm the area to the mode of your choice and "off" to optionally disarm from the dashboard, rule, Google/Amazon Alexa.  Switch can be read for HSM monitoring or triggering of rules.  It will be set "off" when the panel is disarmed and "on" when the panel is armed or optionally arming.
+* Implements the Lock capability which can be changed to "locked" to optionally arm the area to the mode of your choice and "unlocked" to optionally disarm from the dashboard, rule, Google/Amazon Alexa.  Switch can be read for HSM monitoring or triggering of rules.  It will be set "unlocked" when the panel is disarmed, "unlocked with timeout" during an exit delay and "locked" when the area is armed.
 * TemperatureMeasurement capability exists for keypads that have an on board temperature sensor.
 * Pushed event gets raised when certain keypad keys are pressed such as F-keys, * (clear), stay, exit or chime.
 * DescriptionText logging can be set to control what events also write info log entries.  The options are none, all (area, keypad), area and keypad.
+* Show Text On Keypads command will display a message on all area keypads.
+* Zone bypass command allows you to bypass a zone before arming.
